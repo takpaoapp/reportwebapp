@@ -4,9 +4,9 @@
     <base target="_top">
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- ป้องกันการดีเลย์ 300ms ของเบราว์เซอร์มือถือด้วย touch-action: manipulation -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>อบจ. ระบบรับแจ้งปัญหา</title>
-    <!-- โลโก้ Favicon บนแท็บเบราว์เซอร์ -->
     <link rel="icon" type="image/jpeg" href="https://www.takpao.go.th/images/photo_content/I0000029.jpg?0607">
     
     <style>
@@ -14,6 +14,7 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            -webkit-tap-highlight-color: transparent;
         }
         html, body {
             width: 100%;
@@ -21,11 +22,12 @@
             height: 100dvh;
             margin: 0;
             padding: 0;
-            overflow: hidden; /* ปิด Scrollbar นอกของ GitHub ไม่ให้โผล่มากวน */
+            overflow: hidden;
             background-color: #f8fafc;
+            touch-action: manipulation; /* ปลดล็อคการแตะทันที 0ms บนมือถือ */
         }
         #appFrame {
-            position: fixed;
+            position: absolute;
             top: 0;
             left: 0;
             width: 100%;
@@ -34,6 +36,7 @@
             border: 0;
             outline: none;
             display: block;
+            touch-action: manipulation;
         }
     </style>
 </head>
@@ -42,7 +45,9 @@
         id="appFrame"
         src="https://script.google.com/macros/s/AKfycbwxsABg2ZgBBbUYp8TXAQHC86uF6KbyoVSnvBbRvrxlfz5Jw69xCpGVk1pcyWPGGJ6X7A/exec" 
         frameborder="0"
-        allow="geolocation; camera; microphone; clipboard-read; clipboard-write;"
+        scrolling="no"
+        loading="eager"
+        allow="geolocation; camera; microphone; clipboard-read; clipboard-write; autoplay; fullscreen"
         allowfullscreen>
     </iframe>
 </body>
